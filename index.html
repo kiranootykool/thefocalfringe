@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Focal Fringe · Photography by Vikkey</title>
+<meta name="description" content="Book Vikkey (The Focal Fringe) for weddings, pre-wedding shoots, events, modelling portfolios, birthdays and travel & wildlife films across Chennai, Bangalore, the Nilgiris and beyond.">
+<meta property="og:title" content="The Focal Fringe · Book a shoot with Vikkey">
+<meta property="og:description" content="Weddings, pre-wedding, events, modelling & wildlife photography across Chennai, Bangalore, the Nilgiris and beyond.">
+<meta property="og:image" content="https://kiranootykool.github.io/thefocalfringe/assets/wild-1.jpg">
+<meta property="og:url" content="https://kiranootykool.github.io/thefocalfringe/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="assets/vikkey-1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0c0b; --bg2:#151311; --card:#1b1916; --line:#2c2823;
+    --text:#f3ece2; --muted:#a89f93; --amber:#e8a33d; --amber2:#f6c36b;
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  .eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+  h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.4rem 0 1rem}
+  section{padding:clamp(4.5rem,10vw,8rem) 0}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:var(--sans)}
+  .btn-primary{background:var(--amber);color:#1a1207}
+  .btn-primary:hover{background:var(--amber2);transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(243,236,226,.35);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--text);background:rgba(255,255,255,.06)}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+  nav.scrolled{background:rgba(13,12,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:var(--serif);font-size:1.55rem;font-style:italic;text-decoration:none}
+  .logo span{color:var(--amber)}
+  .links{display:flex;gap:2rem;align-items:center;font-size:.9rem}
+  .links a{text-decoration:none;color:var(--muted);transition:.2s}
+  .links a:hover{color:var(--text)}
+  .links .btn{padding:.6rem 1.2rem;color:#1a1207}
+  .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* hero */
+  .hero{min-height:100svh;display:grid;align-items:end;position:relative;padding:0 0 clamp(3rem,8vw,6rem);overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url(assets/wild-1.jpg) center 60%/cover;filter:saturate(1.1);transform:scale(1.08);animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:scale(1.16) translateY(-2%)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.35) 0%,rgba(13,12,11,.15) 40%,rgba(13,12,11,.92) 88%,var(--bg) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero h1{font-size:clamp(3.2rem,10vw,7.5rem);letter-spacing:-.01em;margin:.8rem 0 1.2rem}
+  .hero h1 em{color:var(--amber2)}
+  .hero p{max-width:560px;color:#d9d0c4;font-size:1.08rem;margin-bottom:2rem}
+  .hero .cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.6rem}
+  .tags span{font-size:.78rem;padding:.4rem .85rem;border:1px solid rgba(243,236,226,.22);border-radius:999px;color:#d9d0c4;backdrop-filter:blur(6px)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+  .portraits{position:relative;aspect-ratio:4/5}
+  .portraits img{position:absolute;border-radius:50%;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .portraits .p1{width:72%;aspect-ratio:1;top:0;left:0;border:3px solid var(--amber)}
+  .portraits .p2{width:52%;aspect-ratio:1;bottom:0;right:0;border:3px solid var(--bg)}
+  .about p{color:var(--muted);margin-bottom:1rem;font-size:1.05rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+  .stat{border-top:1px solid var(--line);padding-top:1rem}
+  .stat b{font-family:var(--serif);font-size:2.4rem;font-weight:500;color:var(--text);display:block;line-height:1}
+  .stat small{color:var(--muted);font-size:.82rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .badge{display:flex;gap:.5rem;align-items:center;background:var(--card);border:1px solid var(--line);padding:.55rem .95rem;border-radius:10px;font-size:.85rem}
+  .badge i{font-style:normal;color:var(--amber)}
+
+  /* services */
+  .services{background:var(--bg2)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.8rem}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2rem 1.7rem;transition:.3s;position:relative;overflow:hidden}
+  .svc:hover{border-color:var(--amber);transform:translateY(-4px)}
+  .svc .ico{font-size:1.8rem;margin-bottom:1rem}
+  .svc h3{font-size:1.7rem;margin-bottom:.5rem}
+  .svc p{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+  .svc a{font-size:.85rem;color:var(--amber);text-decoration:none;font-weight:600;cursor:pointer}
+  .svc a:hover{text-decoration:underline}
+
+  /* gallery */
+  .gal-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+  .filters{display:flex;gap:.5rem}
+  .filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:.85rem;transition:.2s}
+  .filters button.on,.filters button:hover{border-color:var(--amber);color:var(--text)}
+  .masonry{columns:3 280px;column-gap:1rem;margin-top:2.4rem}
+  .masonry figure{break-inside:avoid;margin-bottom:1rem;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--card)}
+  .masonry img{width:100%;transition:transform .6s}
+  .masonry figure:hover img{transform:scale(1.05)}
+  .masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:.3s}
+  .masonry figure:hover figcaption{opacity:1}
+  .masonry figure.hide{display:none}
+  .ig-more{text-align:center;margin-top:2rem;color:var(--muted);font-size:.95rem}
+  .ig-more a{color:var(--amber)}
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:100;padding:4vw;cursor:zoom-out}
+  .lightbox.open{display:grid}
+  .lightbox img{max-height:88vh;border-radius:10px}
+
+  /* process + places */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.6rem;counter-reset:s}
+  .step{border-top:1px solid var(--line);padding-top:1.2rem;counter-increment:s}
+  .step::before{content:"0" counter(s);font-family:var(--serif);font-size:1.1rem;color:var(--amber)}
+  .step h3{font-size:1.45rem;margin:.4rem 0}
+  .step p{color:var(--muted);font-size:.92rem}
+  .places{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+  .places span{background:var(--card);border:1px solid var(--line);padding:.55rem 1.1rem;border-radius:999px;font-size:.9rem}
+
+  /* booking */
+  .booking{background:radial-gradient(1200px 500px at 85% 0%,rgba(232,163,61,.13),transparent 60%),var(--bg2)}
+  .book-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+  .book-info p{color:var(--muted);margin-bottom:1.4rem}
+  .contact-list{list-style:none;display:grid;gap:.8rem;margin-top:1.6rem}
+  .contact-list a{display:flex;align-items:center;gap:.8rem;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;transition:.2s}
+  .contact-list a:hover{border-color:var(--amber)}
+  .contact-list small{display:block;color:var(--muted);font-size:.78rem}
+  form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(1.4rem,4vw,2.4rem)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.4rem;letter-spacing:.04em}
+  .field{margin-bottom:1.1rem}
+  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:.85rem .95rem;font:inherit;font-size:.95rem;transition:.2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+  textarea{resize:vertical;min-height:96px}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  input[type=date]{color-scheme:dark}
+  .send{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.6rem}
+  .send .btn{flex:1;justify-content:center;min-width:200px}
+  .note{font-size:.8rem;color:var(--muted);margin-top:1rem}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--amber);color:#1a1207;padding:.9rem 1.4rem;border-radius:12px;font-weight:600;font-size:.92rem;transition:.35s;z-index:120;max-width:92vw;text-align:center}
+  .toast{visibility:hidden;opacity:0}
+  .toast.show{transform:translate(-50%,0);visibility:visible;opacity:1}
+  [hidden]{display:none!important}
+
+  footer{border-top:1px solid var(--line);padding:2.4rem 0;color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  footer a{color:var(--text);text-decoration:none;margin-left:1.2rem}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .about,.book-grid{grid-template-columns:1fr}
+    .portraits{max-width:420px}
+    .grid3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .links{position:fixed;inset:72px 0 auto;flex-direction:column;background:rgba(13,12,11,.97);padding:1.5rem;gap:1.2rem;display:none;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+  }
+  @media (max-width:600px){
+    .grid3,.steps,.row{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .stat b{font-size:1.9rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">The Focal <span>Fringe</span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <div class="links" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">How it works</a>
+      <a href="#book" class="btn btn-primary">Book a shoot</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Elephant silhouetted against a golden sunset"></div>
+  <div class="wrap">
+    <div class="eyebrow">FramesbyVikkey · Photographer &amp; Filmmaker</div>
+    <h1>Stories told in<br><em>golden light.</em></h1>
+    <p>Weddings, events, portraits and wild places — captured by Vikkey, a photographer and travel filmmaker featured by Canon India. Tell him your date and he'll take care of the rest.</p>
+    <div class="cta">
+      <a href="#book" class="btn btn-primary">Book a session →</a>
+      <a href="#work" class="btn btn-ghost">See the work</a>
+    </div>
+    <div class="tags">
+      <span>Weddings</span><span>Pre-wedding</span><span>Events</span><span>Modelling</span><span>Birthdays</span><span>Travel films</span><span>Wildlife</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="portraits reveal">
+      <img class="p1" src="assets/vikkey-2.jpg" alt="Vikkey in the forest with a telephoto lens">
+      <img class="p2" src="assets/vikkey-1.jpg" alt="Vikkey holding his camera">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Meet the photographer</div>
+      <h2>Hi, I'm Vikkey.</h2>
+      <p>I'm Vignesh — Vikkey to most people — the photographer behind <strong>The Focal Fringe</strong>. I shoot weddings, events, modelling portfolios and celebrations, and when I'm not behind the camera at a red carpet you'll find me in the forests of the Nilgiris waiting for the light to turn gold.</p>
+      <p>Wildlife taught me patience: wait for the real moment, never force it. That's how I work with people too — relaxed, unposed and honest, so your photos feel like you.</p>
+      <div class="stats">
+        <div class="stat"><b>10.5K</b><small>followers on Instagram</small></div>
+        <div class="stat"><b>530+</b><small>posts shared</small></div>
+        <div class="stat"><b>5+</b><small>cities shot across</small></div>
+      </div>
+      <div class="badges">
+        <div class="badge"><i>★</i> Featured by Canon India</div>
+        <div class="badge"><i>★</i> Guest judge, Mount Carmel College</div>
+        <div class="badge"><i>★</i> Celebrity &amp; red-carpet events</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow reveal">What I shoot</div>
+    <h2 class="reveal">Services</h2>
+    <div class="grid3">
+      <div class="svc reveal"><div class="ico">💍</div><h3>Weddings</h3><p>Full-day coverage of rituals, candid moments and family portraits, plus a cinematic film of the day.</p><a data-type="Wedding">Book a wedding →</a></div>
+      <div class="svc reveal"><div class="ico">🌅</div><h3>Pre-wedding</h3><p>An outdoor couple shoot at a location you love: hills, beaches, heritage streets or golden-hour fields.</p><a data-type="Pre-wedding shoot">Plan a pre-wedding →</a></div>
+      <div class="svc reveal"><div class="ico">🎤</div><h3>Events</h3><p>Launches, college fests, concerts and red-carpet events, delivered fast for social media.</p><a data-type="Event coverage">Cover my event →</a></div>
+      <div class="svc reveal"><div class="ico">📸</div><h3>Modelling &amp; portfolio</h3><p>Editorial portraits and portfolio sets for models, actors and creators, shot in a studio or outdoors.</p><a data-type="Modelling / portfolio">Book a portfolio →</a></div>
+      <div class="svc reveal"><div class="ico">🎂</div><h3>Birthdays &amp; family</h3><p>Birthdays, baby showers and family get-togethers, captured warmly and without fuss.</p><a data-type="Birthday / family">Book a celebration →</a></div>
+      <div class="svc reveal"><div class="ico">🐘</div><h3>Travel &amp; wildlife films</h3><p>Brand stories, travel reels and wildlife work for resorts, travel pages and nature brands.</p><a data-type="Travel / wildlife film">Start a film →</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="gal-head">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2>From red carpets<br>to the wild.</h2>
+      </div>
+      <div class="filters" role="tablist">
+        <button class="on" data-f="all">All</button>
+        <button data-f="events">Events &amp; portraits</button>
+        <button data-f="wild">Wildlife</button>
+      </div>
+    </div>
+    <div class="masonry">
+      <figure data-c="wild"><img src="assets/wild-2.jpg" alt="Monkey silhouetted against the setting sun" loading="lazy"><figcaption>Wildlife · Golden hour</figcaption></figure>
+      <figure data-c="events"><img src="assets/event-3.jpg" alt="Portrait of an actress holding red roses" loading="lazy"><figcaption>Events · Portrait</figcaption></figure>
+      <figure data-c="events"><img src="assets/event-2.jpg" alt="Red-carpet event with photographers" loading="lazy"><figcaption>Events · Red carpet</figcaption></figure>
+      <figure data-c="wild"><img src="assets/wild-4.jpg" alt="Herd of elephants in the forest" loading="lazy"><figcaption>Wildlife · Nilgiris</figcaption></figure>
+      <figure data-c="events"><img src="assets/event-1.jpg" alt="Portrait at a brand event" loading="lazy"><figcaption>Events · Brand launch</figcaption></figure>
+      <figure data-c="events"><img src="assets/event-5.jpg" alt="Celebrity greeting the crowd" loading="lazy"><figcaption>Events · Celebrity</figcaption></figure>
+      <figure data-c="wild"><img src="assets/wild-1.jpg" alt="Elephant silhouette at sunset" loading="lazy"><figcaption>Wildlife · Tusker at dusk</figcaption></figure>
+      <figure data-c="wild"><img src="assets/wild-3.jpg" alt="Moon over a forest canopy" loading="lazy"><figcaption>Landscape · Moonrise</figcaption></figure>
+      <figure data-c="events"><img src="assets/event-4.jpg" alt="Candid moment at an event" loading="lazy"><figcaption>Events · Candid</figcaption></figure>
+    </div>
+    <p class="ig-more">More work on Instagram: <a href="https://www.instagram.com/thefocalfringe/" target="_blank" rel="noopener">@thefocalfringe</a> · <a href="https://www.instagram.com/focalfringewild/" target="_blank" rel="noopener">@focalfringewild</a></p>
+  </div>
+</section>
+
+<section id="process" class="services">
+  <div class="wrap">
+    <div class="eyebrow reveal">How booking works</div>
+    <h2 class="reveal">Four simple steps</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Send a request</h3><p>Fill in the form below with your date, location and type of shoot.</p></div>
+      <div class="step reveal"><h3>Get a quote</h3><p>Vikkey checks availability and sends you a custom quote, usually within a day.</p></div>
+      <div class="step reveal"><h3>Lock the date</h3><p>Confirm with a small advance and plan the look, locations and timeline together.</p></div>
+      <div class="step reveal"><h3>Receive your photos</h3><p>Edited, high-resolution photos and films delivered in a private online gallery.</p></div>
+    </div>
+    <div class="reveal" style="margin-top:3.4rem">
+      <div class="eyebrow">Where I shoot</div>
+      <div class="places"><span>📍 Chennai</span><span>📍 Bangalore</span><span>📍 Nilgiris / Ooty</span><span>📍 Trivandrum</span><span>📍 Pondicherry</span><span>✈️ Anywhere you travel</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="book">
+  <div class="wrap book-grid">
+    <div class="book-info reveal">
+      <div class="eyebrow">Book a session</div>
+      <h2>Let's create something beautiful.</h2>
+      <p>Tell me a little about your shoot. Your request goes straight to me on Instagram or WhatsApp, and I'll reply with availability and a quote.</p>
+      <ul class="contact-list">
+        <li><a href="https://ig.me/m/thefocalfringe" target="_blank" rel="noopener"><span>💬</span><span>DM on Instagram<small>@thefocalfringe</small></span></a></li>
+        <li id="waContact" hidden><a target="_blank" rel="noopener"><span>📱</span><span>WhatsApp<small id="waLabel"></small></span></a></li>
+        <li><a href="https://www.instagram.com/focalfringewild/" target="_blank" rel="noopener"><span>🐯</span><span>Wildlife &amp; travel work<small>@focalfringewild</small></span></a></li>
+      </ul>
+    </div>
+
+    <form id="bookForm" class="reveal" novalidate>
+      <div class="row">
+        <div class="field"><label for="name">Your name *</label><input id="name" required autocomplete="name" placeholder="Priya Raman"></div>
+        <div class="field"><label for="phone">Phone / WhatsApp *</label><input id="phone" required type="tel" autocomplete="tel" placeholder="+91 98xxx xxxxx"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="type">Type of shoot *</label>
+          <select id="type" required>
+            <option value="">Choose one…</option>
+            <option>Wedding</option><option>Pre-wedding shoot</option><option>Event coverage</option>
+            <option>Modelling / portfolio</option><option>Birthday / family</option><option>Travel / wildlife film</option><option>Something else</option>
+          </select></div>
+        <div class="field"><label for="date">Preferred date *</label><input id="date" type="date" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="location">Location / city *</label><input id="location" required placeholder="Chennai, Ooty, Bangalore…"></div>
+        <div class="field"><label for="duration">Coverage</label>
+          <select id="duration"><option>Not sure yet</option><option>1–2 hours</option><option>Half day (4 hrs)</option><option>Full day (8 hrs)</option><option>Multiple days</option></select></div>
+      </div>
+      <div class="field"><label for="extras">Add-ons</label>
+        <select id="extras"><option>Photos only</option><option>Photos + short reel</option><option>Photos + cinematic film</option><option>Drone shots too</option></select></div>
+      <div class="field"><label for="msg">Tell me about it</label><textarea id="msg" placeholder="Number of guests, the vibe you're going for, any reference shoots you love…"></textarea></div>
+      <div class="send">
+        <button type="submit" class="btn btn-primary" data-via="ig">Send via Instagram DM</button>
+        <button type="submit" class="btn btn-ghost" data-via="wa" id="waBtn" hidden>Send via WhatsApp</button>
+      </div>
+      <p class="note">Instagram doesn't let websites pre-fill a DM, so your request is copied for you. Just paste it into the chat that opens.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> The Focal Fringe · Photography by Vikkey</span>
+    <span><a href="https://www.instagram.com/thefocalfringe/" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/focalfringewild/" target="_blank" rel="noopener">Wildlife</a><a href="#book">Book</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== SETTINGS: put Vikkey's WhatsApp number here (country code, digits only), e.g. "919876543210".
+   Leave empty to hide WhatsApp and take bookings by Instagram DM only. ===== */
+const WHATSAPP_NUMBER = "919944561206";
+const INSTAGRAM_USER = "thefocalfringe";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), {passive:true});
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// gallery filter + lightbox
+document.querySelectorAll('.filters button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.masonry figure').forEach(f => f.classList.toggle('hide', b.dataset.f !== 'all' && f.dataset.c !== b.dataset.f));
+});
+const lb = document.getElementById('lb');
+document.querySelectorAll('.masonry img').forEach(i => i.onclick = () => { lb.querySelector('img').src = i.src; lb.querySelector('img').alt = i.alt; lb.classList.add('open'); });
+lb.onclick = () => lb.classList.remove('open');
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+// service cards prefill the form
+document.querySelectorAll('.svc a').forEach(a => a.onclick = () => {
+  document.getElementById('type').value = a.dataset.type;
+  document.getElementById('book').scrollIntoView();
+  setTimeout(() => document.getElementById('date').focus({preventScroll:true}), 600);
+});
+
+// WhatsApp setup
+const date = document.getElementById('date');
+date.min = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+if (WHATSAPP_NUMBER) {
+  document.getElementById('waBtn').hidden = false;
+  const c = document.getElementById('waContact'); c.hidden = false;
+  c.querySelector('a').href = 'https://wa.me/' + WHATSAPP_NUMBER;
+  document.getElementById('waLabel').textContent = WHATSAPP_NUMBER.replace(/^91(\d{5})(\d{5})$/, '+91 $1 $2').replace(/^(\d+)$/, '+$1');
+}
+
+const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4200); };
+
+document.getElementById('bookForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, v = id => document.getElementById(id).value.trim();
+  const missing = [...f.querySelectorAll('[required]')].find(el => !el.value.trim());
+  if (missing) { missing.focus(); toast('Please fill in: ' + f.querySelector(`label[for=${missing.id}]`).textContent.replace(' *','')); return; }
+  const when = new Date(v('date') + 'T00:00').toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'long', year:'numeric'});
+  const text = [
+    `Hi Vikkey! I'd like to book a shoot 📸`,
+    ``,
+    `Name: ${v('name')}`,
+    `Phone: ${v('phone')}`,
+    `Shoot: ${v('type')}`,
+    `Date: ${when}`,
+    `Location: ${v('location')}`,
+    `Coverage: ${v('duration')}`,
+    `Add-ons: ${v('extras')}`,
+    v('msg') ? `\nDetails: ${v('msg')}` : ''
+  ].join('\n').trim();
+
+  const via = e.submitter?.dataset.via || 'ig';
+  if (via === 'wa' && WHATSAPP_NUMBER) {
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    toast('Opening WhatsApp with your request…');
+  } else {
+    try { await navigator.clipboard.writeText(text); toast('Request copied! Paste it into the Instagram chat that opens.'); }
+    catch { prompt('Copy your request, then paste it in the Instagram chat:', text); }
+    window.open(`https://ig.me/m/${INSTAGRAM_USER}`, '_blank');
+  }
+});
+</script>
+</body>
+</html>
