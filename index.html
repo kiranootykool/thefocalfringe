@@ -51,9 +51,13 @@
 
   /* hero */
   .hero{min-height:100svh;display:grid;align-items:end;position:relative;padding:0 0 clamp(3rem,8vw,6rem);overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:url(assets/wild-1.jpg) center 60%/cover;filter:saturate(1.1);transform:scale(1.08);animation:drift 18s ease-in-out infinite alternate}
-  @keyframes drift{to{transform:scale(1.16) translateY(-2%)}}
+  .hero-bg{position:absolute;inset:0;background:url(assets/wild-1.jpg) center 40%/cover}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.35) 0%,rgba(13,12,11,.15) 40%,rgba(13,12,11,.92) 88%,var(--bg) 100%)}
+  @media (min-width:900px){
+    .hero-bg{left:auto;width:min(48vw,720px);background-position:center 45%}
+    .hero::after{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) calc(100% - min(48vw,720px)),rgba(13,12,11,.55) calc(100% - min(48vw,720px) + 120px),rgba(13,12,11,0) 80%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
+    .hero p{max-width:480px}
+  }
   .hero .wrap{position:relative;z-index:2}
   .hero h1{font-size:clamp(3.2rem,10vw,7.5rem);letter-spacing:-.01em;margin:.8rem 0 1.2rem}
   .hero h1 em{color:var(--amber2)}
@@ -64,7 +68,7 @@
 
   /* about */
   .about{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,6vw,5rem);align-items:center}
-  .portraits{position:relative;aspect-ratio:4/5}
+  .portraits{position:relative;aspect-ratio:4/5;max-width:420px;width:100%;justify-self:center}
   .portraits img{position:absolute;border-radius:50%;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.5)}
   .portraits .p1{width:72%;aspect-ratio:1;top:0;left:0;border:3px solid var(--amber)}
   .portraits .p2{width:52%;aspect-ratio:1;bottom:0;right:0;border:3px solid var(--bg)}
@@ -93,9 +97,14 @@
   .filters{display:flex;gap:.5rem}
   .filters button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:.85rem;transition:.2s}
   .filters button.on,.filters button:hover{border-color:var(--amber);color:var(--text)}
-  .masonry{columns:3 280px;column-gap:1rem;margin-top:2.4rem}
-  .masonry figure{break-inside:avoid;margin-bottom:1rem;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--card)}
-  .masonry img{width:100%;transition:transform .6s}
+  .masonry{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;grid-auto-flow:dense;grid-auto-rows:calc((min(1160px,92vw) - 2rem) / 3 * 4 / 3)}
+  .masonry figure{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:var(--card);margin:0}
+  .masonry figure.wide{grid-column:span 2}
+  .masonry img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .masonry .cta-tile{cursor:pointer;background:linear-gradient(160deg,var(--amber),#b8741d);color:#1a1207;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;text-decoration:none}
+  .cta-tile b{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;line-height:1.05;margin-bottom:.6rem}
+  .cta-tile span{font-weight:600;font-size:.9rem}
+  @media (max-width:600px){.masonry{grid-template-columns:1fr 1fr;gap:.6rem;grid-auto-rows:calc((92vw - .6rem) / 2 * 4 / 3)}}
   .masonry figure:hover img{transform:scale(1.05)}
   .masonry figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:.3s}
   .masonry figure:hover figcaption{opacity:1}
@@ -199,8 +208,8 @@
 <section id="about">
   <div class="wrap about">
     <div class="portraits reveal">
-      <img class="p1" src="assets/vikkey-2.jpg" alt="Vikkey in the forest with a telephoto lens">
-      <img class="p2" src="assets/vikkey-1.jpg" alt="Vikkey holding his camera">
+      <img class="p1" src="assets/vikkey-1.jpg" alt="Portrait of Vikkey">
+      <img class="p2" src="assets/vikkey-2.jpg" alt="Vikkey on location">
     </div>
     <div class="reveal">
       <div class="eyebrow">Meet the photographer</div>
@@ -253,12 +262,13 @@
       <figure data-c="wild"><img src="assets/wild-2.jpg" alt="Monkey silhouetted against the setting sun" loading="lazy"><figcaption>Wildlife · Golden hour</figcaption></figure>
       <figure data-c="events"><img src="assets/event-3.jpg" alt="Portrait of an actress holding red roses" loading="lazy"><figcaption>Events · Portrait</figcaption></figure>
       <figure data-c="events"><img src="assets/event-2.jpg" alt="Red-carpet event with photographers" loading="lazy"><figcaption>Events · Red carpet</figcaption></figure>
-      <figure data-c="wild"><img src="assets/wild-4.jpg" alt="Herd of elephants in the forest" loading="lazy"><figcaption>Wildlife · Nilgiris</figcaption></figure>
+      <figure data-c="wild" class="wide"><img src="assets/wild-4.jpg" alt="Herd of elephants in the forest" loading="lazy"><figcaption>Wildlife · Nilgiris</figcaption></figure>
       <figure data-c="events"><img src="assets/event-1.jpg" alt="Portrait at a brand event" loading="lazy"><figcaption>Events · Brand launch</figcaption></figure>
       <figure data-c="events"><img src="assets/event-5.jpg" alt="Celebrity greeting the crowd" loading="lazy"><figcaption>Events · Celebrity</figcaption></figure>
       <figure data-c="wild"><img src="assets/wild-1.jpg" alt="Elephant silhouette at sunset" loading="lazy"><figcaption>Wildlife · Tusker at dusk</figcaption></figure>
       <figure data-c="wild"><img src="assets/wild-3.jpg" alt="Moon over a forest canopy" loading="lazy"><figcaption>Landscape · Moonrise</figcaption></figure>
-      <figure data-c="events"><img src="assets/event-4.jpg" alt="Candid moment at an event" loading="lazy"><figcaption>Events · Candid</figcaption></figure>
+      <figure data-c="events" class="wide"><img src="assets/event-4.jpg" alt="Candid moment at an event" loading="lazy"><figcaption>Events · Candid</figcaption></figure>
+      <a href="#book" class="cta-tile" data-c="all" style="border-radius:14px"><b>Your story<br>could be next.</b><span>Book a shoot →</span></a>
     </div>
     <p class="ig-more">More work on Instagram: <a href="https://www.instagram.com/thefocalfringe/" target="_blank" rel="noopener">@thefocalfringe</a> · <a href="https://www.instagram.com/focalfringewild/" target="_blank" rel="noopener">@focalfringewild</a></p>
   </div>
